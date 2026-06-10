@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STI Grade Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#05070d;
+    color:#fff;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    border-radius:16px;
+    background:#1a1c24;
+    margin-bottom:20px;
+}
+
+.header h1{
+    font-size:28px;
+}
+
+.card{
+    background:#080b12;
+    border:1px solid #242830;
+    border-radius:18px;
+    padding:30px;
+    margin-bottom:25px;
+}
+
+.hero{
+    display:flex;
+    gap:20px;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.logo{
+    width:140px;
+    height:140px;
+    background:#ffeb00;
+    border-radius:14px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:42px;
+    font-weight:700;
+    color:#0066cc;
+}
+
+.hero-text h2{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.hero-text p{
+    color:#d4d4d4;
+    font-size:20px;
+    line-height:1.7;
+}
+
+label{
+    display:block;
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+input{
+    width:100%;
+    padding:18px;
+    border-radius:10px;
+    border:1px solid #30343d;
+    background:#05070d;
+    color:white;
+    font-size:18px;
+    margin-bottom:20px;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:10px;
+}
+
+button{
+    flex:1;
+    padding:18px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.reset{
+    background:transparent;
+    color:white;
+    border:2px solid #fff;
+}
+
+.calculate{
+    background:#2f76ed;
+    color:white;
+    box-shadow:0 0 12px rgba(47,118,237,.5);
+}
+
+.result{
+    display:none;
+    margin-top:25px;
+    padding:20px;
+    border-radius:12px;
+    background:#111722;
+}
+
+.result h3{
+    margin-bottom:10px;
+}
+
+.result p{
+    font-size:18px;
+    margin:8px 0;
+}
+
+.grade-system h2{
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+.grade-system p{
+    color:#d4d4d4;
+    margin-bottom:25px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:18px;
+    text-align:left;
+}
+
+th{
+    color:#a8a8a8;
+}
+
+tr{
+    border-bottom:1px solid #1f2530;
+}
+
+.green{
+    color:#57c51f;
+    font-weight:600;
+}
+
+.orange{
+    color:#ff5b17;
+    font-weight:600;
+}
+
+.blue{
+    color:#1ea0ff;
+    font-weight:600;
+}
+
+.red{
+    color:#ff2f6a;
+    font-weight:600;
+}
+
+@media(max-width:768px){
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero-text h2{
+    font-size:28px;
+}
+
+.grade-system h2{
+    font-size:32px;
+}
+
+.buttons{
+    flex-direction:column;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>STI Grade Calculator</h1>
+    </div>
+
+    <div class="card">
+
+        <div class="hero">
+            <div class="logo">STI</div>
+
+            <div class="hero-text">
+                <h2>STI College Grades Calculator</h2>
+                <p>
+                    A web-based grade calculator designed for STI students
+                    to compute grades quickly and accurately.
+                </p>
+            </div>
+        </div>
+
+        <label>Enter Grade for Prelims</label>
+        <input type="number" id="prelims" min="0" max="100" placeholder="Enter grade (0-100)">
+
+        <label>Enter Grade for Midterm</label>
+        <input type="number" id="midterm" min="0" max="100" placeholder="Enter grade (0-100)">
+
+        <label>Enter Grade for Pre-Finals</label>
+        <input type="number" id="prefinals" min="0" max="100" placeholder="Enter grade (0-100)">
+
+        <label>Enter Grade for Finals</label>
+        <input type="number" id="finals" min="0" max="100" placeholder="Enter grade (0-100)">
+
+        <div class="buttons">
+            <button class="reset" onclick="resetForm()">Reset</button>
+            <button class="calculate" onclick="calculateGrade()">Calculate</button>
+        </div>
+
+        <div class="result" id="result">
+            <h3>Computed Result</h3>
+            <p><strong>Final Grade:</strong> <span id="finalGrade"></span></p>
+            <p><strong>GWA:</strong> <span id="gwa"></span></p>
+            <p><strong>Remarks:</strong> <span id="remarks"></span></p>
+        </div>
+
+    </div>
+
+    <div class="card grade-system">
+
+        <h2>Grading System</h2>
+
+        <p>
+            Shows grades per grading period, their weights,
+            and the computed results used to determine the final grade.
+        </p>
+
+        <table>
+
+            <tr>
+                <th>Grade Range</th>
+                <th>GWA</th>
+                <th>Remarks</th>
+            </tr>
+
+            <tr><td>97.50 - 100</td><td>1.00</td><td class="green">Excellent</td></tr>
+            <tr><td>94.50 - 97.49</td><td>1.25</td><td class="green">Very Good</td></tr>
+            <tr><td>91.50 - 94.49</td><td>1.50</td><td class="green">Very Good</td></tr>
+            <tr><td>86.50 - 91.49</td><td>1.75</td><td class="green">Very Good</td></tr>
+            <tr><td>81.50 - 86.49</td><td>2.00</td><td class="orange">Satisfactory</td></tr>
+            <tr><td>76.00 - 81.49</td><td>2.25</td><td class="orange">Satisfactory</td></tr>
+            <tr><td>70.50 - 75.99</td><td>2.50</td><td class="orange">Satisfactory</td></tr>
+            <tr><td>65.00 - 70.49</td><td>2.75</td><td class="blue">Fair</td></tr>
+            <tr><td>59.50 - 64.99</td><td>3.00</td><td class="blue">Fair</td></tr>
+            <tr><td>0.00 - 59.49</td><td>5.00</td><td class="red">Failed</td></tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+function getEquivalent(finalGrade){
+
+    if(finalGrade >= 97.5)
+        return {gwa:"1.00", remarks:"Excellent"};
+
+    if(finalGrade >= 94.5)
+        return {gwa:"1.25", remarks:"Very Good"};
+
+    if(finalGrade >= 91.5)
+        return {gwa:"1.50", remarks:"Very Good"};
+
+    if(finalGrade >= 86.5)
+        return {gwa:"1.75", remarks:"Very Good"};
+
+    if(finalGrade >= 81.5)
+        return {gwa:"2.00", remarks:"Satisfactory"};
+
+    if(finalGrade >= 76)
+        return {gwa:"2.25", remarks:"Satisfactory"};
+
+    if(finalGrade >= 70.5)
+        return {gwa:"2.50", remarks:"Satisfactory"};
+
+    if(finalGrade >= 65)
+        return {gwa:"2.75", remarks:"Fair"};
+
+    if(finalGrade >= 59.5)
+        return {gwa:"3.00", remarks:"Fair"};
+
+    return {gwa:"5.00", remarks:"Failed"};
+}
+
+function calculateGrade(){
+
+    const prelims = Number(document.getElementById("prelims").value);
+    const midterm = Number(document.getElementById("midterm").value);
+    const prefinals = Number(document.getElementById("prefinals").value);
+    const finals = Number(document.getElementById("finals").value);
+
+    if(
+        isNaN(prelims)
+        ||
+        isNaN(midterm)
+        ||
+        isNaN(prefinals)
+        ||
+        isNaN(finals)
+
+    ){
+        alert("Please enter grades.");
+        return;
+    }
+
+    // Equal weights
+    const finalGrade =
+         (prelims *  0.20) 
+         +(midterm * 0.20)
+         +(prefinals * 0.20)+(finals * 0.40);
+
+    const result = getEquivalent(finalGrade);
+
+    document.getElementById("finalGrade").textContent =
+        finalGrade.toFixed(2);
+
+    document.getElementById("gwa").textContent =
+        result.gwa;
+
+    document.getElementById("remarks").textContent =
+        result.remarks;
+
+    document.getElementById("result").style.display = "block";
+}
+
+function resetForm(){
+
+    document.getElementById("prelims").value = "";
+    document.getElementById("midterm").value = "";
+    document.getElementById("prefinals").value = "";
+    document.getElementById("finals").value = "";
+
+    document.getElementById("result").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
